@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>جنگ جهانی ایرانیان | WORLD DOMINATION</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#edf2ff;font-family:Tahoma,Arial,sans-serif}
+header{background:#121f34;padding:18px;text-align:center;border-bottom:1px solid #34445f}header h1{font-size:22px;margin:4px}header p{color:#9db1d1;margin:7px;font-size:12px}
+.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}.stat{background:#20314c;padding:9px 13px;border-radius:12px;font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 130px)}nav{width:180px;background:#111b2d;padding:10px;flex-shrink:0}nav button{display:block;width:100%;text-align:right;background:transparent;color:#dce7fa;border:0;padding:12px 10px;border-radius:9px;margin:3px 0;font-size:14px}
+nav button.active,nav button:hover{background:#29466e;color:white}main{padding:18px;flex:1;min-width:0;max-width:1100px;margin:auto}.page{display:none}.page.active{display:block}
+h2{font-size:21px;margin-top:3px}h3{font-size:16px}.card{background:#15233a;border:1px solid #2a3c59;border-radius:14px;padding:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}button,.btn{cursor:pointer}.action{background:#245da0;color:white;border:0;border-radius:9px;padding:11px 14px;margin:4px;font-size:14px}
+.action:disabled{opacity:.5}input,select,textarea{width:100%;background:#0d192b;color:white;border:1px solid #405675;border-radius:9px;padding:12px;margin:6px 0;font:inherit}
+textarea{min-height:90px}label{display:block;margin-top:10px;color:#b9c9e2;font-size:13px}.item{background:#1d304d;border-radius:11px;padding:12px;margin:7px 0}
+.muted{color:#9eb0ca;font-size:12px}.good{color:#70e1a1}.bad{color:#ff9b9b}.notice{background:#293b56;border-radius:10px;padding:12px;margin:10px 0}
+footer{text-align:center;color:#7185a3;padding:20px;font-size:11px}
+@media(max-width:650px){.layout{display:block}nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}nav button{text-align:center;font-size:12px;padding:10px 3px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header><h1>🌍 جنگ جهانی ایرانیان</h1><p>WORLD DOMINATION | بازی مدیریت و رقابت کشورها</p>
+<div class="stats"><div class="stat">🏳️ <span id="topCountry">بدون کشور</span></div><div class="stat">💰 <span id="topMoney">10000</span></div><div class="stat">⭐ <span id="topScore">0</span></div></div></header>
+<div class="layout">
+<nav id="menu">
+<button class="active" data-page="home">🏠 صفحه اصلی</button><button data-page="country">🌍 انتخاب کشور</button><button data-page="profile">👤 پروفایل</button>
+<button data-page="economy">📈 اقتصاد</button><button data-page="treasury">💰 خزانه</button><button data-page="factory">🏭 کارخانه‌ها</button>
+<button data-page="mine">⛏ معادن</button><button data-page="power">⚡ نیروگاه‌ها</button><button data-page="trade">🚢 تجارت</button>
+<button data-page="diplomacy">🤝 دیپلماسی</button><button data-page="alliance">🛡 اتحادها</button><button data-page="army">🎖 ارتش</button>
+<button data-page="equipment">🧰 تجهیزات</button><button data-page="war">⚔️ رقابت جهانی</button><button data-page="announcement">📢 اعلامیه</button>
+<button data-page="council">🏛 شورای جهانی</button><button data-page="news">📰 اخبار جهان</button><button data-page="ranking">🏆 رتبه‌بندی</button><button data-page="settings">⚙️ تنظیمات</button>
+</nav><main>
+<section class="page active" id="home"><h2>خوش آمدی، رهبر کشور! 🌐</h2><div class="notice">کشورت را انتخاب کن، اقتصاد را گسترش بده، تجارت کن و در رقابت‌های جهانی امتیاز بگیر.</div>
+<div class="grid"><div class="card">💰 خزانه<h3 id="homeMoney">10,000</h3></div><div class="card">🏭 کارخانه‌ها<h3 id="homeFactories">0</h3></div><div class="card">⛏ معادن<h3 id="homeMines">0</h3></div><div class="card">⭐ امتیاز<h3 id="homeScore">0</h3></div></div>
+<div class="card"><h3>🚀 شروع بازی</h3><button class="action" onclick="showPage('country')">انتخاب کشور</button><button class="action" onclick="showPage('factory')">ساخت کارخانه</button><button class="action" onclick="showPage('news')">مشاهده اخبار</button></div><div class="card"><h3>📜 آخرین رویدادها</h3><div id="homeEvents">هنوز رویدادی ثبت نشده است.</div></div></section>
+
+<section class="page" id="country"><h2>🌍 انتخاب کشور</h2><p class="muted">یک کشور انتخاب کن. در این نسخه انتخاب کشور فقط در همین مرورگر ذخیره می‌شود.</p><input id="countrySearch" placeholder="جست‌وجوی کشور..." oninput="renderCountries()"><div id="countryList" class="grid"></div></section>
+<section class="page" id="profile"><h2>👤 پروفایل رهبر</h2><div class="card"><h3 id="profileCountry">بدون کشور</h3><p>نام رهبر: <span id="profileName">رهبر</span></p><p>سطح: <span id="level">1</span></p><p>امتیاز کل: <span id="profileScore">0</span></p><label>تغییر نام رهبر</label><input id="leaderName" placeholder="نام جدید"><button class="action" onclick="saveName()">ذخیره نام</button></div></section>
+<section class="page" id="economy"><h2>📈 اقتصاد کشور</h2><div class="card"><p>درآمد روزانه تخمینی: <b id="dailyIncome">0</b> سکه</p><p>کارخانه‌ها: <b id="econFactories">0</b></p><p>معادن: <b id="econMines">0</b></p><p>نیروگاه‌ها: <b id="econPower">0</b></p><p>وضعیت اقتصاد: <b class="good">در حال توسعه</b></p></div><div class="card"><h3>گزارش اقتصادی</h3><div id="economyReport"></div></div></section>
+<section class="page" id="treasury"><h2>💰 خزانه کشور</h2><div class="card"><h3>موجودی: <span id="treasuryMoney">10000</span> سکه</h3><p>درآمد روزانه: <span id="treasuryIncome">0</span></p><button class="action" onclick="collectIncome()">دریافت درآمد روزانه</button><p class="muted">درآمد فقط یک بار در هر روز قابل دریافت است.</p></div><div class="card"><h3>📒 تراکنش‌ها</h3><div id="transactions">هنوز تراکنشی وجود ندارد.</div></div></section>
+<section class="page" id="factory"><h2>🏭 کارخانه‌ها</h2><p class="muted">کارخانه بساز تا درآمد و امتیاز صنعتی بگیری.</p><div id="factoryList" class="grid"></div></section>
+<section class="page" id="mine"><h2>⛏ معادن</h2><p class="muted">معادن منابع اقتصادی تولید می‌کنند.</p><div id="mineList" class="grid"></div></section>
+<section class="page" id="power"><h2>⚡ نیروگاه‌ها</h2><p class="muted">نیروگاه‌ها ظرفیت انرژی کشور را افزایش می‌دهند.</p><div id="powerList" class="grid"></div></section>
+<section class="page" id="trade"><h2>🚢 تجارت جهانی</h2><div class="card"><h3>بازار منابع</h3><div id="market"></div></div><div class="card"><h3>پیشنهاد تجاری</h3><label>نام کشور مقصد</label><input id="tradeCountry" placeholder="مثلاً آلمان"><label>متن پیشنهاد</label><textarea id="tradeText" placeholder="پیشنهاد تجاری..."></textarea><button class="action" onclick="sendTrade()">ثبت پیشنهاد</button></div><div id="tradeHistory"></div></section>
+<section class="page" id="diplomacy"><h2>🤝 دیپلماسی</h2><div class="card"><label>کشور مقصد</label><input id="dipCountry" placeholder="نام کشور"><label>نوع درخواست</label><select id="dipType"><option>پیمان دوستی</option><option>همکاری اقتصادی</option><option>پیمان صلح</option><option>گفت‌وگو</option></select><label>پیام</label><textarea id="dipText" placeholder="پیام دیپلماتیک..."></textarea><button class="action" onclick="sendDiplomacy()">ثبت درخواست</button></div><div class="card"><h3>درخواست‌های ثبت‌شده</h3><div id="dipHistory">درخواستی ثبت نشده است.</div></div></section>
+<section class="page" id="alliance"><h2>🛡 اتحادها</h2><div class="card"><label>نام اتحاد</label><input id="allianceName" placeholder="نام اتحاد"><label>توضیحات</label><textarea id="allianceDesc" placeholder="هدف اتحاد..."></textarea><button class="action" onclick="createAlliance()">ایجاد اتحاد</button></div><div class="card"><h3>اتحادهای من</h3><div id="allianceList">هنوز اتحادی ایجاد نکرده‌ای.</div></div></section>
+<section class="page" id="army"><h2>🎖 ارتش کشور</h2><div class="card"><p>امتیاز آمادگی: <b id="armyScore">0</b></p><p class="muted">این بخش فقط یک سیستم امتیازی و تخیلی است.</p><button class="action" onclick="trainArmy()">افزایش آمادگی (۵۰۰ سکه)</button></div></section>
+<section class="page" id="equipment"><h2>🧰 فروشگاه تجهیزات تخیلی</h2><p class="muted">آیتم‌ها صرفاً امتیازی و غیرعملیاتی هستند.</p><div id="equipmentList" class="grid"></div><div class="card"><h3>وسایل خریداری‌شده</h3><div id="inventory">هنوز چیزی نخریده‌ای.</div></div></section>
+<section class="page" id="war"><h2>⚔️ رقابت جهانی</h2><div class="notice">رقابت‌ها نوبتی و بر اساس امتیاز هستند.</div><div class="card"><label>کشور رقیب</label><select id="rival"></select><button class="action" onclick="compete()">شروع رقابت امتیازی (۱۰۰۰ سکه)</button><div id="warResult"></div></div><div class="card"><h3>سوابق رقابت</h3><div id="warHistory">هنوز رقابتی انجام نشده است.</div></div></section>
+<section class="page" id="announcement"><h2>📢 انتشار اعلامیه</h2><div class="notice">اعلامیه در اخبار همین نسخه نمایش داده می‌شود؛ هنوز به کانال بله ارسال نمی‌شود.</div><div class="card"><label>عنوان اعلامیه</label><input id="annTitle" placeholder="عنوان"><label>متن اعلامیه</label><textarea id="annText" placeholder="متن پیام کشور..."></textarea><label>مخاطبان</label><select id="annAudience"><option>همه کشورها</option><option>کشورهای هم‌پیمان</option></select><button class="action" onclick="publishAnnouncement()">پیش‌نمایش و انتشار</button></div></section>
+<section class="page" id="council"><h2>🏛 شورای جهانی</h2><div class="card"><label>عنوان پیشنهاد</label><input id="lawTitle" placeholder="عنوان پیشنهاد"><label>متن پیشنهاد</label><textarea id="lawText" placeholder="متن قانون یا پیشنهاد..."></textarea><button class="action" onclick="submitLaw()">ثبت پیشنهاد</button></div><div class="card"><h3>پیشنهادها و رأی‌گیری</h3><div id="laws">هنوز پیشنهادی ثبت نشده است.</div></div></section>
+<section class="page" id="news"><h2>📰 اخبار جهان</h2><div id="newsList"></div></section>
+<section class="page" id="ranking"><h2>🏆 رتبه‌بندی</h2><div class="card"><p>رتبه فعلی شما در این نسخه آزمایشی بر اساس امتیاز محاسبه می‌شود.</p><h3 id="rankText">رتبه شما: ۱</h3><div id="rankList"></div></div></section>
+<section class="page" id="settings"><h2>⚙️ تنظیمات</h2><div class="card"><h3>مدیریت بازی</h3><p class="muted">اطلاعات فقط در همین مرورگر ذخیره می‌شود.</p><button class="action" onclick="exportSave()">دریافت نسخه پشتیبان</button><button class="action" onclick="resetGame()">شروع دوباره بازی</button></div></section>
+</main></div><footer>WORLD DOMINATION • نسخه آزمایشی تک‌مرورگری</footer>
+<script>
+const countries=["🇮🇷 ایران","🇩🇪 آلمان","🇺🇸 آمریکا","🇷🇺 روسیه","🇨🇳 چین","🇫🇷 فرانسه","🇬🇧 بریتانیا","🇮🇹 ایتالیا","🇯🇵 ژاپن","🇮🇳 هند","🇵🇰 پاکستان","🇹🇷 ترکیه","🇸🇦 عربستان","🇮🇶 عراق","🇦🇫 افغانستان","🇪🇬 مصر","🇨🇦 کانادا","🇦🇺 استرالیا","🇧🇷 برزیل","🇦🇷 آرژانتین","🇲🇽 مکزیک","🇪🇸 اسپانیا","🇵🇹 پرتغال","🇳🇱 هلند","🇧🇪 بلژیک","🇨🇭 سوئیس","🇸🇪 سوئد","🇳🇴 نروژ","🇫🇮 فنلاند","🇵🇱 لهستان","🇺🇦 اوکراین","🇬🇷 یونان","🇰🇷 کره جنوبی","🇰🇵 کره شمالی","🇮🇩 اندونزی","🇲🇾 مالزی","🇹🇭 تایلند","🇻🇳 ویتنام","🇵🇭 فیلیپین","🇸🇬 سنگاپور","🇦🇪 امارات","🇶🇦 قطر","🇰🇼 کویت","🇴🇲 عمان","🇾🇪 یمن","🇲🇦 مراکش","🇩🇿 الجزایر","🇳🇬 نیجریه","🇿🇦 آفریقای جنوبی","🇳🇿 نیوزیلند"];
+const factories=[["🏭 فولاد",1800,220],["🚗 خودروسازی",2200,260],["🍞 مواد غذایی",1200,160],["💻 الکترونیک",2600,320],["🧵 نساجی",1000,130],["🧱 سیمان",1500,180]];
+const mines=[["🛢 نفت",2000,260],["🔥 گاز",1700,220],["🥇 طلا",2800,350],["⛏ آهن",1400,180],["🟠 مس",1600,200],["⚫ زغال‌سنگ",1100,140],["🪨 سنگ",900,110]];
+const powers=[["⚡ نیروگاه گازی",1800,180],["☀️ نیروگاه خورشیدی",2200,210],["🌬 نیروگاه بادی",2000,190],["💧 نیروگاه آبی",2500,240]];
+const gear=[["🛰 ماهواره امتیازی",900,10],["📡 سامانه رصد تخیلی",1100,12],["🛡 سپر دفاعی امتیازی",1300,15],["🚢 ناوگان نمادین",1600,18],["✈️ ناوگان هوایی نمادین",1700,19],["🚀 نشان موشکی تخیلی",1500,17],["🔬 فناوری پیشرفته",2000,24],["🤖 ربات پشتیبانی",1800,22],["🧭 مرکز فرماندهی بازی",1200,14],["🌐 شبکه ارتباطی",1000,12],["🧪 آزمایشگاه",1900,23],["🏗 مهندسی پیشرفته",1400,16],["🛟 امداد و پشتیبانی",800,10],["📦 تدارکات",950,11],["🔋 باتری پیشرفته",1250,15],["🧠 هوش مصنوعی",2300,28],["🗺 نقشه‌برداری",850,9],["🧰 تعمیرگاه",1150,13],["🌱 فناوری سبز",1500,18],["🏅 مرکز آموزش",1000,12]];
+const fresh=()=>({money:10000,country:"",name:"رهبر",score:0,army:0,factories:{},mines:{},powers:{},gear:{},trades:[],diplomacy:[],alliances:[],wars:[],news:[],laws:[],transactions:[],lastIncome:"",resources:{iron:0,gold:0}});
+let s;try{s=JSON.parse(localStorage.getItem("wdIranSave"))||fresh()}catch(e){s=fresh()}
+function save(){localStorage.setItem("wdIranSave",JSON.stringify(s));render()}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(n){return Math.floor(n).toLocaleString("en-US")}
+function total(obj){return Object.values(obj||{}).reduce((a,b)=>a+b,0)}
+function income(){return total(s.factories)*100+total(s.mines)*130+total(s.powers)*70}
+function event(t){s.news.unshift({title:"رویداد بازی",text:t,date:new Date().toLocaleString("fa-IR")});s.news=s.news.slice(0,40)}
+function log(t){s.transactions.unshift(t);s.transactions=s.transactions.slice(0,30)}
+function spend(n){if(s.money<n){alert("موجودی خزانه کافی نیست.");return false}s.money-=n;log("هزینه: "+fmt(n)+" سکه");return true}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));window.scrollTo(0,0);render()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function renderCountries(){let q=(document.getElementById("countrySearch").value||"").trim();document.getElementById("countryList").innerHTML=countries.filter(c=>c.includes(q)).map(c=>`<div class="item"><b>${c}</b><br><button class="action" onclick="chooseCountry('${c.replace(/'/g,"")}')">انتخاب این کشور</button></div>`).join("")}
+function chooseCountry(c){if(s.country&&s.country!==c&&!confirm("کشور فعلی عوض شود؟"))return;s.country=c;event("کشور "+c+" انتخاب شد.");save();alert("کشور انتخاب شد.")}
+function saveName(){let n=document.getElementById("leaderName").value.trim();if(!n)return alert("نام را وارد کن.");s.name=n;save();alert("نام ذخیره شد.")}
+function buy(kind,i){let arr={factory:factories,mine:mines,power:powers}[kind],obj=s[kind==="factory"?"factories":kind==="mine"?"mines":"powers"],it=arr[i];if(!spend(it[1]))return;obj[it[0]]=(obj[it[0]]||0)+1;s.score+=5;event("یک مورد "+it[0]+" ساخته شد.");save()}
+function collectIncome(){let d=new Date().toISOString().slice(0,10);if(s.lastIncome===d)return alert("درآمد امروز را قبلاً دریافت کرده‌ای.");let n=income();if(!n)return alert("ابتدا کارخانه، معدن یا نیروگاه بساز.");s.money+=n;s.lastIncome=d;log("درآمد روزانه: "+fmt(n));event("درآمد روزانه به خزانه اضافه شد.");save()}
+function sendTrade(){let c=document.getElementById("tradeCountry").value.trim(),t=document.getElementById("tradeText").value.trim();if(!c||!t)return alert("کشور و متن پیشنهاد را وارد کن.");s.trades.unshift("پیشنهاد به "+c+": "+t);event("پیشنهاد تجاری برای "+c+" ثبت شد.");save()}
+function sendDiplomacy(){let c=document.getElementById("dipCountry").value.trim(),t=document.getElementById("dipText").value.trim();if(!c||!t)return alert("کشور و پیام را وارد کن.");s.diplomacy.unshift(c+" | "+document.getElementById("dipType").value+" | "+t);event("درخواست دیپلماتیک برای "+c+" ثبت شد.");save()}
+function createAlliance(){let n=document.getElementById("allianceName").value.trim(),d=document.getElementById("allianceDesc").value.trim();if(!n)return alert("نام اتحاد را وارد کن.");s.alliances.unshift(n+" — "+d);event("اتحاد "+n+" ایجاد شد.");save()}
+function trainArmy(){if(!spend(500))return;s.army+=10;s.score+=5;event("آمادگی امتیازی افزایش یافت.");save()}
+function buyGear(i){let it=gear[i];if(!spend(it[1]))return;s.gear[it[0]]=(s.gear[it[0]]||0)+1;s.score+=it[2];event("آیتم "+it[0]+" خریداری شد.");save()}
+function compete(){if(!s.country)return alert("ابتدا کشور خودت را انتخاب کن.");if(!spend(1000))return;let rival=document.getElementById("rival").value;if(!rival)return alert("رقیب انتخاب کن.");let mine=s.score+s.army+Math.floor(Math.random()*30),theirs=20+Math.floor(Math.random()*100),win=mine>=theirs;let msg=win?"پیروزی امتیازی! ۷۰۰ سکه جایزه گرفتی.":"این دور را واگذار کردی؛ برای دور بعد امتیازت را بیشتر کن.";if(win){s.money+=700;s.score+=15;log("جایزه رقابت: ۷۰۰ سکه")}s.wars.unshift(s.country+" در برابر "+rival+" — "+(win?"پیروزی":"واگذاری"));document.getElementById("warResult").innerHTML=`<div class="notice">${msg}<br>امتیاز شما: ${mine} | امتیاز رقیب: ${theirs}</div>`;event("رقابت امتیازی با "+rival+" انجام شد.");save()}
+function publishAnnouncement(){let t=document.getElementById("annTitle").value.trim(),v=document.getElementById("annText").value.trim();if(!t||!v)return alert("عنوان و متن را وارد کن.");s.news.unshift({title:t,text:v,date:new Date().toLocaleString("fa-IR")});save();alert("اعلامیه در اخبار بازی منتشر شد.")}
+function submitLaw(){let t=document.getElementById("lawTitle").value.trim(),v=document.getElementById("lawText").value.trim();if(!t||!v)return alert("عنوان و متن پیشنهاد را وارد کن.");s.laws.unshift({title:t,text:v,votes:0});event("پیشنهاد جدیدی در شورای جهانی ثبت شد.");save()}
+function vote(i){s.laws[i].votes++;save()}
+function marketBuy(type){let price=type==="iron"?200:500;if(!spend(price))return;s.resources[type]+=1;event("یک واحد منبع خریداری شد.");save()}
+function exportSave(){let blob=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="world-domination-save.json";a.click();URL.revokeObjectURL(a.href)}
+function resetGame(){if(confirm("تمام اطلاعات این مرورگر پاک و بازی از اول شروع شود؟")){s=fresh();save();showPage("home")}}
+function render(){
+document.getElementById("topCountry").textContent=s.country||"بدون کشور";document.getElementById("topMoney").textContent=fmt(s.money);document.getElementById("topScore").textContent=fmt(s.score);
+["homeMoney","treasuryMoney"].forEach(id=>document.getElementById(id).textContent=fmt(s.money));
+document.getElementById("homeFactories").textContent=total(s.factories);document.getElementById("homeMines").textContent=total(s.mines);document.getElementById("homeScore").textContent=s.score;
+document.getElementById("profileCountry").textContent=s.country||"بدون کشور";document.getElementById("profileName").textContent=s.name;document.getElementById("profileScore").textContent=s.score;document.getElementById("level").textContent=1+Math.floor(s.score/100);
+document.getElementById("dailyIncome").textContent=fmt(income());document.getElementById("treasuryIncome").textContent=fmt(income());document.getElementById("econFactories").textContent=total(s.factories);document.getElementById("econMines").textContent=total(s.mines);document.getElementById("econPower").textContent=total(s.powers);
+document.getElementById("economyReport").textContent="درآمد از کارخانه‌ها: "+fmt(total(s.factories)*100)+" | معادن: "+fmt(total(s.mines)*130)+" | نیروگاه‌ها: "+fmt(total(s.powers)*70);
+document.getElementById("armyScore").textContent=s.army;
+document.getElementById("transactions").innerHTML=s.transactions.map(x=>`<div class="item">${esc(x)}</div>`).join("")||"هنوز تراکنشی وجود ندارد.";
+document.getElementById("homeEvents").innerHTML=s.news.slice(0,4).map(x=>`<div class="item">${esc(x.title)}: ${esc(x.text)}</div>`).join("")||"هنوز رویدادی ثبت نشده است.";
+document.getElementById("factoryList").innerHTML=factories.map((x,i)=>`<div class="item"><b>${x[0]}</b><p>هزینه: ${fmt(x[1])} سکه</p><p>تعداد: ${s.factories[x[0]]||0}</p><p class="muted">درآمد روزانه: ${x[2]} سکه</p><button class="action" onclick="buy('factory',${i})">ساخت کارخانه</button></div>`).join("");
+document.getElementById("mineList").innerHTML=mines.map((x,i)=>`<div class="item"><b>${x[0]}</b><p>هزینه: ${fmt(x[1])} سکه</p><p>تعداد: ${s.mines[x[0]]||0}</p><p class="muted">درآمد روزانه: ${x[2]} سکه</p><button class="action" onclick="buy('mine',${i})">ساخت معدن</button></div>`).join("");
+document.getElementById("powerList").innerHTML=powers.map((x,i)=>`<div class="item"><b>${x[0]}</b><p>هزینه: ${fmt(x[1])} سکه</p><p>تعداد: ${s.powers[x[0]]||0}</p><button class="action" onclick="buy('power',${i})">ساخت نیروگاه</button></div>`).join("");
+document.getElementById("market").innerHTML=`<div class="item">⛏ آهن — موجودی: ${s.resources.iron} <button class="action" onclick="marketBuy('iron')">خرید ۲۰۰ سکه</button></div><div class="item">🥇 طلا — موجودی: ${s.resources.gold} <button class="action" onclick="marketBuy('gold')">خرید ۵۰۰ سکه</button></div>`;
+document.getElementById("tradeHistory").innerHTML=s.trades.map(x=>`<div class="item">${esc(x)}</div>`).join("");
+document.getElementById("dipHistory").innerHTML=s.diplomacy.map(x=>`<div class="item">${esc(x)}</div>`).join("")||"درخواستی ثبت نشده است.";
+document.getElementById("allianceList").innerHTML=s.alliances.map(x=>`<div class="item">${esc(x)}</div>`).join("")||"هنوز اتحادی ایجاد نکرده‌ای.";
+document.getElementById("equipmentList").innerHTML=gear.map((x,i)=>`<div class="item"><b>${x[0]}</b><p>قیمت: ${fmt(x[1])} سکه</p><p>امتیاز: ${x[2]}</p><button class="action" onclick="buyGear(${i})">خرید</button></div>`).join("");
+document.getElementById("inventory").innerHTML=Object.entries(s.gear).map(([k,v])=>`<div class="item">${esc(k)}: ${v}</div>`).join("")||"هنوز چیزی نخریده‌ای.";
+document.getElementById("tradeHistory").innerHTML=s.trades.map(x=>`<div class="item">${esc(x)}</div>`).join("");
+document.getElementById("warHistory").innerHTML=s.wars.map(x=>`<div class="item">${esc(x)}</div>`).join("")||"هنوز رقابتی انجام نشده است.";
+document.getElementById("newsList").innerHTML=s.news.map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><small class="muted">${esc(x.date||"")}</small></div>`).join("")||"هنوز خبری منتشر نشده است.";
+document.getElementById("laws").innerHTML=s.laws.map((x,i)=>`<div class="item"><b>${esc(x.title)}</b><p>${esc(x.text)}</p><p>رأی‌ها: ${x.votes}</p><button class="action" onclick="vote(${i})">رأی موافق</button></div>`).join("")||"هنوز پیشنهادی ثبت نشده است.";
+document.getElementById("rankText").textContent="امتیاز شما: "+s.score+" | سطح: "+(1+Math.floor(s.score/100));
+document.getElementById("rankList").innerHTML=`<div class="item">۱. ${esc(s.country||"کشور شما")} — ${s.score} امتیاز</div><div class="item">۲. کشور فرضی رقیب — ۸۰ امتیاز</div><div class="item">۳. کشور فرضی دیگر — ۵۰ امتیاز</div>`;
+document.getElementById("rival").innerHTML=countries.filter(c=>c!==s.country).map(c=>`<option>${c}</option>`).join("");
+}
+renderCountries();render();
+</script></body></html>
