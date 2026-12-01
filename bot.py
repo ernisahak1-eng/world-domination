@@ -70,6 +70,6 @@ def webhook():
         send_message(chat_id, answer, MAIN_MENU)
 
     return {"ok": True}
-
+iranworld2026secret
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
