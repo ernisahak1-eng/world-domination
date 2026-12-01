@@ -1,84 +1,75 @@
-
 import os
-import time
 import requests
+from flask import Flask, request
+
+app = Flask(__name__)
 
 TOKEN = os.getenv("BALE_BOT_TOKEN")
-
-if not TOKEN:
-    raise RuntimeError("Bot token is not configured")
+SECRET = os.getenv("WEBHOOK_SECRET")
 
 API = f"https://tapi.bale.ai/bot{TOKEN}/"
 
-def send_message(chat_id, text):
-    requests.post(
-        API + "sendMessage",
-        json={
-            "chat_id": chat_id,
-            "text": text
-        },
-        timeout=30
-    )
+MAIN_MENU = {
+    "keyboard": [
+        ["🌍 انتخاب کشور", "👤 پروفایل"],
+        ["💰 خزانه", "🏭 کارخانه‌ها و معادن"],
+        ["🌾 کشاورزی", "🛒 فروشگاه منابع"],
+        ["⚙️ تجهیزات", "🚚 انتقال"],
+        ["🤝 تجارت", "🏛 اتحادها"],
+        ["📢 اعلامیه", "🌐 رقابت کشورها"],
+        ["🏆 رتبه‌بندی", "📜 گزارش رویدادها"]
+    ],
+    "resize_keyboard": True
+}
 
-def handle_message(message):
-    chat_id = message["chat"]["id"]
+def send_message(chat_id, text, keyboard=None):
+    data = {"chat_id": chat_id, "text": text}
+    if keyboard:
+        data["reply_markup"] = keyboard
+    requests.post(API + "sendMessage", json=data, timeout=20)
+
+@app.route("/", methods=["GET"])
+def home():
+    return "Bot is running"
+
+@app.route("/webhook/" + str(SECRET), methods=["POST"])
+def webhook():
+    data = request.get_json(silent=True) or {}
+    message = data.get("message", {})
+    chat_id = message.get("chat", {}).get("id")
     text = message.get("text", "").strip()
 
-    commands = {
-        "/start": "🌍 به بازی جنگ جهانی ایرانیان خوش آمدی!\nبرای انتخاب کشور /country را بزن.",
-        "/country": "🏳️ بخش انتخاب کشور",
-        "/profile": "👤 پروفایل بازیکن",
-        "/economy": "🏭 اقتصاد کشور",
-        "/factory": "🏗 کارخانه‌ها",
-        "/mine": "⛏ معادن",
-        "/treasury": "💰 خزانه کشور",
-        "/power": "⚡ نیروگاه‌ها",
-        "/trade": "🚢 تجارت جهانی",
-        "/diplomacy": "🤝 دیپلماسی",
-        "/alliance": "🤝 اتحادها",
-        "/army": "🛡 نیروهای بازی",
-        "/equipment": "⚙️ تجهیزات بازی",
-        "/war": "🌍 رقابت‌های بازی",
-    }
+    if not chat_id:
+        return {"ok": True}
 
-    answer = commands.get(
-        text,
-        "فرمان را نمی‌شناسم. برای شروع /start را بفرست."
-    )
+    if text in ["/start", "شروع"]:
+        send_message(
+            chat_id,
+            "🌍 به بازی جنگ جهانی ایرانیان خوش آمدی!\nاز منوی زیر یک بخش را انتخاب کن:",
+            MAIN_MENU
+        )
+    else:
+        answers = {
+            "🌍 انتخاب کشور": "🏳️ بخش انتخاب کشور به‌زودی آماده می‌شود.",
+            "👤 پروفایل": "👤 پروفایل بازیکن",
+            "💰 خزانه": "💰 موجودی خزانه کشور",
+            "🏭 کارخانه‌ها و معادن": "🏭 بخش کارخانه‌ها و معادن",
+            "🌾 کشاورزی": "🌾 بخش کشاورزی",
+            "🛒 فروشگاه منابع": "🛒 فروشگاه منابع",
+            "⚙️ تجهیزات": "⚙️ فروشگاه تجهیزات بازی",
+            "🚚 انتقال": "🚚 انتقال منابع و پول",
+            "🤝 تجارت": "🤝 تجارت با کشورهای دیگر",
+            "🏛 اتحادها": "🏛 بخش اتحادها",
+            "📢 اعلامیه": "📢 بخش اعلامیه‌ها",
+            "🌐 رقابت کشورها": "🌐 بخش رقابت کشورها",
+            "🏆 رتبه‌بندی": "🏆 رتبه‌بندی کشورها",
+            "📜 گزارش رویدادها": "📜 گزارش رویدادهای بازی"
+        }
 
-    send_message(chat_id, answer)
+        answer = answers.get(text, "لطفاً از دکمه‌های منو استفاده کن.")
+        send_message(chat_id, answer, MAIN_MENU)
 
-def main():
-    offset = None
-
-    while True:
-        try:
-            params = {"timeout": 25}
-            if offset is not None:
-                params["offset"] = offset
-
-            response = requests.get(
-                API + "getUpdates",
-                params=params,
-                timeout=35
-            )
-
-            data = response.json()
-
-            if not data.get("ok"):
-                time.sleep(5)
-                continue
-
-            for update in data.get("result", []):
-                offset = update["update_id"] + 1
-                message = update.get("message")
-
-                if message:
-                    handle_message(message)
-
-        except Exception as error:
-            print("Error:", error)
-            time.sleep(5)
+    return {"ok": True}
 
 if __name__ == "__main__":
-    main()
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
