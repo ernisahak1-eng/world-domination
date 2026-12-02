@@ -174,7 +174,32 @@ def init_db():
               item TEXT NOT NULL, amount INTEGER NOT NULL DEFAULT 0,
               points INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(user_id,item)
             )""")
-            cur.execute("CREATE INDEX IF NOT EXISTS idx_events_created ON events(created_at DESC)")
+            cur.execute("CREATE INDEX IF NOT EXISTS idx_events_created ON events(created_at DESC)")            cur.execute("""
+            CREATE TABLE IF NOT EXISTS trade_requests(
+                id BIGSERIAL PRIMARY KEY,
+                sender_id BIGINT REFERENCES players(user_id),
+                receiver_id BIGINT REFERENCES players(user_id),
+                trade_type TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'pending',
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            )
+            """)
+
+            cur.execute("""
+            CREATE TABLE IF NOT EXISTS battles(
+                id BIGSERIAL PRIMARY KEY,
+                attacker_id BIGINT REFERENCES players(user_id),
+                defender_id BIGINT REFERENCES players(user_id),
+                equipment TEXT NOT NULL,
+                damage INTEGER NOT NULL DEFAULT 0,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            )
+            """)
+
+            cur.execute("""
+            ALTER TABLE players
+            ADD COLUMN IF NOT EXISTS damage INTEGER NOT NULL DEFAULT 0
+            """)
         conn.commit()
 
 def bale(method, payload):
