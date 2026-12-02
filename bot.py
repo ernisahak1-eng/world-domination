@@ -27,7 +27,6 @@ BASE_URL = os.getenv(
     "https://world-domination-ntlt.onrender.com"
 ).rstrip("/")
 
-# شناسه مدیر اصلی + شناسه‌های اختیاری از متغیر محیطی
 ADMIN_IDS = {"1827673817"}
 ADMIN_IDS.update(
     x.strip()
@@ -48,31 +47,59 @@ COUNTRIES = [
     "اسپانیا", "مصر", "عربستان", "برزیل", "کانادا"
 ]
 
-# تجهیزات کاملاً خیالی و امتیازی بازی
-EQUIPMENT = [
-    ("نیروهای زمینی", [
-        ("واحد زمینی سبک", 4000, 8),
-        ("واحد زمینی پیشرفته", 8000, 16),
-        ("واحد پشتیبانی", 9000, 20),
-        ("واحد امدادی", 7000, 12),
-        ("واحد لجستیکی", 11000, 18)
-    ]),
-    ("نیروهای هوایی", [
-        ("واحد هوایی گشتی", 15000, 25),
-        ("واحد هوایی پیشرفته", 22000, 35),
-        ("واحد ترابری", 18000, 22),
-        ("واحد شناسایی خیالی", 19000, 28),
-        ("واحد پشتیبانی هوایی", 20000, 30)
-    ]),
-    ("سامانه‌های دفاعی", [
-        ("سامانه دفاعی سطح ۱", 12000, 12),
-        ("سامانه دفاعی سطح ۲", 25000, 24),
-        ("سامانه دفاعی سطح ۳", 40000, 38),
-        ("سامانه دفاعی سطح ۴", 55000, 50),
-        ("سپر امتیازی ویژه", 65000, 60)
-    ])
+# ============================================================
+# EQUIPMENT CATALOG
+# همه اعداد صرفاً امتیازهای ساختگی بازی هستند.
+# ساختار هر مورد:
+# (نام، قیمت، قدرت، جان)
+# ============================================================
+
+GROUND_EQUIPMENT = [
+    ("واحد زمینی سبک", 4000, 8000, 30000),
+    ("واحد زمینی پیشرفته", 8000, 16000, 45000),
+    ("واحد پشتیبانی", 9000, 12000, 50000),
+    ("واحد امدادی", 7000, 5000, 40000),
+    ("واحد لجستیکی", 11000, 10000, 55000)
 ]
 
+AIR_EQUIPMENT = [
+    ("B-2", 2000000, 600000, 800000),
+    ("F-35", 1500000, 500000, 700000),
+    ("F-22", 1400000, 480000, 680000),
+    ("Su-57", 1300000, 450000, 650000),
+    ("Rafale", 1100000, 400000, 600000),
+    ("Eurofighter Typhoon", 1000000, 380000, 580000),
+    ("F-15", 850000, 340000, 550000),
+    ("F-16", 700000, 300000, 500000),
+    ("Su-35", 650000, 280000, 480000),
+    ("MiG-29", 500000, 230000, 430000),
+    ("Gripen", 400000, 200000, 400000),
+    ("Mirage 2000", 300000, 160000, 350000),
+    ("Tornado", 200000, 120000, 300000),
+    ("A-10", 100000, 80000, 250000),
+    ("واحد هوایی سبک", 50000, 50000, 200000)
+]
+
+DEFENSE_EQUIPMENT = [
+    ("Patriot", 900000, 600000, 1000000),
+    ("S-400", 850000, 550000, 950000),
+    ("THAAD", 800000, 500000, 900000),
+    ("S-300", 650000, 450000, 850000),
+    ("David's Sling", 500000, 350000, 750000),
+    ("Iron Dome", 400000, 300000, 700000),
+    ("NASAMS", 300000, 220000, 600000),
+    ("Buk", 220000, 150000, 500000),
+    ("Tor", 120000, 80000, 400000),
+    ("سامانه دفاعی سبک", 50000, 30000, 300000)
+]
+
+EQUIPMENT_CATEGORIES = {
+    "نیروهای زمینی": GROUND_EQUIPMENT,
+    "نیروهای هوایی": AIR_EQUIPMENT,
+    "سامانه‌های پدافندی": DEFENSE_EQUIPMENT
+}
+
+# ساختمان‌ها
 FACTORIES = [
     ("کارخانه فولاد", "فولاد", 12000, 8),
     ("کارخانه سیمان", "سیمان", 10000, 7),
@@ -149,27 +176,16 @@ MAIN_MENU = [
     ["🧰 خرید تجهیزات", "⚔️ جنگ"],
     ["🛡 ارتقای دفاع", "🤝 اتحادها"],
     ["🔄 تجارت", "📢 اعلامیه"],
-    ["🏆 رتبه‌بندی", "📰 گزارش رویدادها"]
+    ["🏆 رتبه‌بندی", "📰 گزارش رویدادها"],
+    ["📖 راهنما"]
 ]
 
 RESOURCE_VALUES = {
-    "طلا": 500,
-    "نقره": 250,
-    "مس": 120,
-    "لیتیوم": 300,
-    "کبالت": 220,
-    "قطعه الکترونیکی": 180,
-    "ماشین‌آلات": 200,
-    "خودرو": 180,
-    "سوخت": 150,
-    "دارو": 130,
-    "مواد غذایی": 80,
-    "محصول دامی": 90,
-    "عسل": 100,
-    "ماهی": 80,
-    "میوه": 70,
-    "پارچه": 80,
-    "فولاد": 100,
+    "طلا": 500, "نقره": 250, "مس": 120, "لیتیوم": 300,
+    "کبالت": 220, "قطعه الکترونیکی": 180, "ماشین‌آلات": 200,
+    "خودرو": 180, "سوخت": 150, "دارو": 130,
+    "مواد غذایی": 80, "محصول دامی": 90, "عسل": 100,
+    "ماهی": 80, "میوه": 70, "پارچه": 80, "فولاد": 100,
     "سیمان": 60
 }
 
@@ -265,6 +281,37 @@ def init_db():
             """)
 
             cur.execute("""
+                ALTER TABLE equipment
+                ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'attack'
+            """)
+
+            # اطلاعات جان هر واحد جداگانه نگهداری می‌شود.
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS equipment_units (
+                    id BIGSERIAL PRIMARY KEY,
+                    user_id BIGINT REFERENCES players(user_id) ON DELETE CASCADE,
+                    item TEXT NOT NULL,
+                    hp INTEGER NOT NULL DEFAULT 1000,
+                    max_hp INTEGER NOT NULL DEFAULT 1000,
+                    created_at TIMESTAMPTZ DEFAULT NOW()
+                )
+            """)
+
+            cur.execute("""
+                CREATE INDEX IF NOT EXISTS idx_equipment_units_owner
+                ON equipment_units(user_id, item)
+            """)
+
+            # تجهیزات پدافندی قدیمی از دسته حمله خارج می‌شوند.
+            cur.execute("""
+                UPDATE equipment
+                SET kind='defense'
+                WHERE item LIKE 'سامانه دفاعی%'
+                   OR item='سپر امتیازی ویژه'
+            """)
+
+            # جدول‌های قبلی حفظ می‌شوند.
+            cur.execute("""
                 CREATE TABLE IF NOT EXISTS alliances (
                     name TEXT PRIMARY KEY,
                     leader_id BIGINT NOT NULL REFERENCES players(user_id),
@@ -318,7 +365,6 @@ def init_db():
                 )
             """)
 
-            # انتخاب تجهیزات جنگ؛ داده‌های قبلی را دست نمی‌زند.
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS battle_selections (
                     user_id BIGINT REFERENCES players(user_id) ON DELETE CASCADE,
@@ -332,6 +378,40 @@ def init_db():
             cur.execute("""
                 CREATE INDEX IF NOT EXISTS idx_trade_receiver
                 ON trade_requests(receiver_id, status)
+            """)
+
+            # برای تجهیزات قدیمی که هنوز واحد جداگانه ندارند،
+            # واحدهای دارای جان اولیه ساخته می‌شود.
+            cur.execute("""
+                INSERT INTO equipment_units(user_id, item, hp, max_hp)
+                SELECT e.user_id, e.item, 1000, 1000
+                FROM equipment e
+                CROSS JOIN LATERAL generate_series(
+                    1,
+                    GREATEST(
+                        e.amount - (
+                            SELECT COUNT(*)
+                            FROM equipment_units u
+                            WHERE u.user_id=e.user_id AND u.item=e.item
+                        ),
+                        0
+                    )
+                ) AS n
+                WHERE e.amount > 0
+            """)
+
+            # تعداد ثبت‌شده با تعداد واحدهای واقعی هماهنگ می‌شود.
+            cur.execute("""
+                UPDATE equipment e
+                SET amount=(
+                    SELECT COUNT(*)
+                    FROM equipment_units u
+                    WHERE u.user_id=e.user_id AND u.item=e.item
+                )
+                WHERE EXISTS (
+                    SELECT 1 FROM equipment_units u
+                    WHERE u.user_id=e.user_id AND u.item=e.item
+                )
             """)
 
     log.info("Database initialization completed.")
@@ -391,6 +471,8 @@ def keyboard(rows=None, user_id=None):
 
 
 def send(chat_id, text, rows=None, user_id=None):
+    if not chat_id:
+        return {}
     return bale("sendMessage", {
         "chat_id": int(chat_id),
         "text": str(text),
@@ -401,11 +483,12 @@ def send(chat_id, text, rows=None, user_id=None):
 
 def notify_channel(text):
     if not CHANNEL_ID:
+        log.warning("BALE_CHANNEL_ID تنظیم نشده است.")
         return False
 
     result = bale("sendMessage", {
         "chat_id": CHANNEL_ID,
-        "text": text,
+        "text": str(text),
         "disable_web_page_preview": True
     })
     return result.get("ok") is True or "result" in result
@@ -432,8 +515,8 @@ def ensure_player(user_id, chat_id, username):
                 VALUES(%s, %s, %s)
                 ON CONFLICT(user_id)
                 DO UPDATE SET
-                    chat_id = EXCLUDED.chat_id,
-                    username = EXCLUDED.username
+                    chat_id=EXCLUDED.chat_id,
+                    username=EXCLUDED.username
             """, (user_id, chat_id, username or ""))
 
 
@@ -456,17 +539,19 @@ def set_state(user_id, state):
             )
 
 
-def event(message):
+def clear_state(user_id):
+    set_state(user_id, None)
+
+
+def event(message, announce=False):
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 "INSERT INTO events(message) VALUES(%s)",
                 (message,)
             )
-
-
-def clear_state(user_id):
-    set_state(user_id, None)
+    if announce:
+        notify_channel("📢 رویداد بازی\n\n" + message)
 
 
 def country_page(chat_id, page=0, user_id=None):
@@ -490,6 +575,43 @@ def country_page(chat_id, page=0, user_id=None):
     )
 
 
+def find_country(name):
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                SELECT user_id, country, chat_id
+                FROM players
+                WHERE country=%s
+            """, (name.strip(),))
+            return cur.fetchone()
+
+
+def country_choices(chat_id, exclude_country=None, user_id=None):
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                SELECT country FROM players
+                WHERE country IS NOT NULL
+                ORDER BY country
+            """)
+            countries = [
+                row["country"]
+                for row in cur.fetchall()
+                if row["country"] != exclude_country
+            ]
+
+    if not countries:
+        send(chat_id, "هنوز کشور دیگری برای انتخاب وجود ندارد.", user_id=user_id)
+        return
+
+    send(
+        chat_id,
+        "کشور موردنظر را انتخاب کنید:",
+        [[country] for country in countries],
+        user_id
+    )
+
+
 def status_text(user_id):
     player = get_player(user_id)
 
@@ -505,22 +627,65 @@ def status_text(user_id):
             buildings_count = cur.fetchone()["total"]
 
             cur.execute("""
-                SELECT COALESCE(SUM(amount), 0) AS total
+                SELECT
+                    COALESCE(SUM(amount), 0) AS total,
+                    COALESCE(SUM(CASE WHEN kind='attack' THEN amount ELSE 0 END), 0) AS attack_count,
+                    COALESCE(SUM(CASE WHEN kind='defense' THEN amount ELSE 0 END), 0) AS defense_count
                 FROM equipment WHERE user_id=%s
             """, (user_id,))
-            equipment_count = cur.fetchone()["total"]
+            eq = cur.fetchone()
+
+            cur.execute("""
+                SELECT COALESCE(SUM(hp), 0) AS hp
+                FROM equipment_units
+                WHERE user_id=%s
+            """, (user_id,))
+            hp = cur.fetchone()["hp"]
 
     alliance = player["alliance"] or "بدون اتحاد"
 
     return (
         f"🌍 کشور: {player['country']}\n"
         f"💰 پول: {player['money']:,}\n"
-        f"🧰 تجهیزات: {equipment_count}\n"
-        f"⚔️ امتیاز حمله: {player['attack']}\n"
-        f"🛡 امتیاز دفاع: {player['defense']}\n"
+        f"🧰 مجموع تجهیزات: {eq['total']}\n"
+        f"⚔️ تجهیزات تهاجمی: {eq['attack_count']}\n"
+        f"🛡 تجهیزات پدافندی: {eq['defense_count']}\n"
+        f"❤️ مجموع جان تجهیزات: {hp:,}\n"
+        f"⚔️ امتیاز حمله: {player['attack']:,}\n"
+        f"🛡 امتیاز دفاع پایه: {player['defense']:,}\n"
         f"📊 درصد آسیب بازی: {player['damage']}٪\n"
         f"🤝 اتحاد: {alliance}\n"
         f"🏗 ساختمان‌ها: {buildings_count}"
+    )
+
+
+# ============================================================
+# GUIDE
+# ============================================================
+
+def guide_text():
+    return (
+        "📖 راهنمای بازی World Domination\n\n"
+        "🌍 ۱. ابتدا یک کشور انتخاب کنید. هر کشور فقط یک مالک دارد.\n\n"
+        "🏭 ۲. با خرید کارخانه، معدن و مزرعه منابع تولید کنید.\n"
+        "با گذشت زمان منابع و درآمد کشور افزایش پیدا می‌کند.\n\n"
+        "📦 ۳. موجودی منابع را از بخش انبار ببینید و در صورت نیاز بفروشید.\n\n"
+        "🧰 ۴. از بخش خرید تجهیزات، تجهیزات زمینی، هوایی و پدافندی بخرید.\n"
+        "هنگام خرید، قیمت و امتیاز هر وسیله نمایش داده می‌شود.\n"
+        "تجهیزات تهاجمی جان دارند و ممکن است در عملیات آسیب ببینند.\n\n"
+        "🛡 ۵. پدافندها قدرت دفاعی دارند. هنگام عملیات هوایی کشور دیگر، "
+        "قدرت پدافند با جان تجهیزات انتخاب‌شده مقایسه می‌شود.\n"
+        "اگر قدرت پدافند به‌اندازه مجموع جان تجهیزات یا بیشتر باشد، "
+        "عملیات رهگیری می‌شود. در غیر این صورت از جان تجهیزات کم می‌شود "
+        "و تجهیزات با جان باقی‌مانده برمی‌گردند.\n\n"
+        "⚔️ ۶. برای جنگ، کشور هدف را انتخاب کنید، تجهیزات هوایی را انتخاب "
+        "کنید و عملیات را اجرا کنید.\n\n"
+        "🤝 ۷. می‌توانید اتحاد بسازید، به اتحادهای دیگر بپیوندید یا خارج شوید.\n\n"
+        "🔄 ۸. در بخش تجارت می‌توانید پول یا منابع برای کشور دیگری پیشنهاد دهید. "
+        "تجارت پس از تأیید کشور مقصد انجام می‌شود.\n\n"
+        "📢 ۹. رویدادهای مهم بازی مانند جنگ، رهگیری، اتحاد و تجارت در کانال "
+        "اعلامیه منتشر می‌شوند.\n\n"
+        "🏆 ۱۰. از رتبه‌بندی برای دیدن جایگاه کشورها استفاده کنید."
     )
 
 
@@ -553,8 +718,8 @@ def accrue(user_id):
                 WHERE user_id=%s
                 GROUP BY product
             """, (user_id,))
-
             resource_rows = cur.fetchall()
+
             total_hourly_income = 0
 
             for item in resource_rows:
@@ -567,7 +732,7 @@ def accrue(user_id):
                         VALUES(%s, %s, %s)
                         ON CONFLICT(user_id, item)
                         DO UPDATE SET
-                            amount = inventory.amount + EXCLUDED.amount
+                            amount=inventory.amount+EXCLUDED.amount
                     """, (user_id, item["product"], amount))
 
                 unit_value = RESOURCE_VALUES.get(item["product"], 50)
@@ -582,13 +747,13 @@ def accrue(user_id):
             if earned > 0:
                 cur.execute("""
                     UPDATE players
-                    SET money = LEAST(money + %s, %s)
+                    SET money=LEAST(money+%s, %s)
                     WHERE user_id=%s
                 """, (earned, MAX_MONEY, user_id))
 
             cur.execute("""
                 UPDATE players
-                SET last_tick = last_tick + (%s * INTERVAL '1 hour')
+                SET last_tick=last_tick+(%s * INTERVAL '1 hour')
                 WHERE user_id=%s
             """, (hours, user_id))
 
@@ -620,22 +785,19 @@ def buy_building(chat_id, user_id, kind, entry):
             """, (user_id, kind, name, product, cost, rate))
 
     player = get_player(user_id)
-    event(f"یک ساختمان جدید در کشور {player['country']} ساخته شد.")
+    event(f"یک ساختمان جدید در کشور {player['country']} ساخته شد.", announce=True)
+
     send(
         chat_id,
         f"✅ {name} خریداری شد.\n"
         f"محصول: {product}\n"
-        f"تولید: {rate} واحد در ساعت\n"
-        f"درآمد پولی نیز بر اساس تولید ساختمان محاسبه می‌شود.",
+        f"تولید: {rate} واحد در ساعت",
         user_id=user_id
     )
 
 
 def building_menu(chat_id, kind, items, user_id=None):
-    rows = [
-        [f"{entry[0]} | {entry[2]:,}"]
-        for entry in items
-    ]
+    rows = [[f"{entry[0]} | {entry[2]:,}"] for entry in items]
     send(chat_id, f"برای خرید {kind} یکی از گزینه‌ها را انتخاب کنید:", rows, user_id)
 
 
@@ -706,23 +868,38 @@ def equipment_menu(chat_id, user_id=None):
     send(
         chat_id,
         "🧰 دسته تجهیزات را انتخاب کنید:",
-        [[category] for category, items in EQUIPMENT],
+        [[category] for category in EQUIPMENT_CATEGORIES],
         user_id
     )
 
 
 def equipment_category_menu(chat_id, category, user_id=None):
-    for cat, items in EQUIPMENT:
-        if cat == category:
-            rows = [
-                [f"{name} | {cost:,}"]
-                for name, cost, points in items
-            ]
-            send(chat_id, f"🧰 {category}:", rows, user_id)
-            return
+    items = EQUIPMENT_CATEGORIES.get(category)
+    if not items:
+        return
+
+    rows = []
+    for name, cost, points, hp in items:
+        if category == "سامانه‌های پدافندی":
+            label = f"{name} | قیمت: {cost:,} | دفاع: {points:,}"
+        else:
+            label = f"{name} | قیمت: {cost:,} | خسارت: {points:,} | جان: {hp:,}"
+        rows.append([label])
+
+    send(chat_id, f"🧰 {category}:", rows, user_id)
 
 
-def purchase_equipment(chat_id, user_id, name, cost, points):
+def find_equipment(name):
+    for category, items in EQUIPMENT_CATEGORIES.items():
+        for item in items:
+            if item[0] == name:
+                return category, item
+    return None, None
+
+
+def purchase_equipment(chat_id, user_id, name, category, cost, points, hp):
+    kind = "defense" if category == "سامانه‌های پدافندی" else "attack"
+
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute("""
@@ -732,28 +909,69 @@ def purchase_equipment(chat_id, user_id, name, cost, points):
             player = cur.fetchone()
 
             if not player or player["money"] < cost:
-                send(chat_id, "❌ پول کشور کافی نیست.", user_id=user_id)
+                send(
+                    chat_id,
+                    f"❌ پول کشور کافی نیست.\nقیمت: {cost:,}",
+                    user_id=user_id
+                )
                 return
 
             cur.execute("""
-                INSERT INTO equipment(user_id, item, amount, points)
-                VALUES(%s, %s, 1, %s)
-                ON CONFLICT(user_id, item)
-                DO UPDATE SET amount=equipment.amount+1
-            """, (user_id, name, points))
+                UPDATE players
+                SET money=money-%s
+                WHERE user_id=%s
+            """, (cost, user_id))
 
             cur.execute("""
-                UPDATE players
-                SET money=money-%s, attack=attack+%s
-                WHERE user_id=%s
-            """, (cost, points, user_id))
+                INSERT INTO equipment(user_id, item, amount, points, kind)
+                VALUES(%s, %s, 1, %s, %s)
+                ON CONFLICT(user_id, item)
+                DO UPDATE SET
+                    amount=equipment.amount+1,
+                    points=EXCLUDED.points,
+                    kind=EXCLUDED.kind
+            """, (user_id, name, points, kind))
 
-    send(
-        chat_id,
-        f"✅ {name} خریداری شد.\n"
-        f"امتیاز افزوده‌شده: {points}",
-        user_id=user_id
+            if kind == "attack":
+                cur.execute("""
+                    UPDATE players
+                    SET attack=attack+%s
+                    WHERE user_id=%s
+                """, (points, user_id))
+            else:
+                cur.execute("""
+                    UPDATE players
+                    SET defense=defense+%s
+                    WHERE user_id=%s
+                """, (points, user_id))
+
+            cur.execute("""
+                INSERT INTO equipment_units(user_id, item, hp, max_hp)
+                VALUES(%s, %s, %s, %s)
+            """, (user_id, name, hp, hp))
+
+    player = get_player(user_id)
+    event(
+        f"کشور {player['country']} یک واحد {name} خریداری کرد.",
+        announce=False
     )
+
+    if kind == "defense":
+        message = (
+            f"✅ {name} خریداری شد.\n"
+            f"💰 قیمت: {cost:,}\n"
+            f"🛡 قدرت دفاعی: {points:,}\n"
+            f"این سامانه در برابر عملیات هوایی کشور شما محاسبه می‌شود."
+        )
+    else:
+        message = (
+            f"✅ {name} خریداری شد.\n"
+            f"💰 قیمت: {cost:,}\n"
+            f"⚔️ قدرت خسارت بازی: {points:,}\n"
+            f"❤️ جان تجهیزات: {hp:,}"
+        )
+
+    send(chat_id, message, user_id=user_id)
 
 
 def upgrade_defense(chat_id, user_id):
@@ -779,7 +997,8 @@ def upgrade_defense(chat_id, user_id):
             """, (cost, points, user_id))
 
     player = get_player(user_id)
-    event(f"کشور {player['country']} دفاع خود را ارتقا داد.")
+    event(f"کشور {player['country']} دفاع پایه خود را ارتقا داد.", announce=True)
+
     send(
         chat_id,
         f"🛡 دفاع کشور ارتقا یافت.\n"
@@ -790,16 +1009,16 @@ def upgrade_defense(chat_id, user_id):
 
 
 # ============================================================
-# WAR SYSTEM - ABSTRACT GAME SCORES
+# WAR SYSTEM
 # ============================================================
 
 def get_owned_equipment(user_id):
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute("""
-                SELECT item, amount, points
+                SELECT item, amount, points, kind
                 FROM equipment
-                WHERE user_id=%s AND amount>0
+                WHERE user_id=%s AND amount>0 AND kind='attack'
                 ORDER BY item
             """, (user_id,))
             return cur.fetchall()
@@ -820,23 +1039,23 @@ def show_war_equipment(chat_id, user_id, target_id):
     if not owned:
         send(
             chat_id,
-            "❌ هنوز تجهیزاتی ندارید.\nابتدا از بخش خرید تجهیزات، تجهیزات تهیه کنید.",
+            "❌ تجهیزات تهاجمی ندارید.\nابتدا از بخش خرید تجهیزات، تجهیزات هوایی تهیه کنید.",
             user_id=user_id
         )
         clear_state(user_id)
         return
 
-    rows = []
-    for item in owned:
-        rows.append([f"{item['item']} | موجودی: {item['amount']}"])
-
+    rows = [
+        [f"{item['item']} | موجودی: {item['amount']}"]
+        for item in owned
+    ]
     rows.append(["⚔️ اجرای عملیات"])
     rows.append(["❌ لغو جنگ"])
 
     send(
         chat_id,
-        "🧰 تجهیزات موردنظر را انتخاب کنید.\n"
-        "برای هر مورد، تعداد دلخواه را وارد کنید؛ سپس اجرای عملیات را بزنید.",
+        "🧰 تجهیزات تهاجمی موردنظر را انتخاب کنید.\n"
+        "برای هر مورد تعداد دلخواه را وارد کنید؛ سپس اجرای عملیات را بزنید.",
         rows,
         user_id
     )
@@ -846,13 +1065,16 @@ def save_war_item(chat_id, user_id, target_id, item_name, amount):
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute("""
-                SELECT amount FROM equipment
+                SELECT amount, kind FROM equipment
                 WHERE user_id=%s AND item=%s
                 FOR UPDATE
             """, (user_id, item_name))
             owned = cur.fetchone()
 
-            if not owned or amount < 1 or amount > owned["amount"]:
+            if (
+                not owned or owned["kind"] != "attack"
+                or amount < 1 or amount > owned["amount"]
+            ):
                 send(chat_id, "❌ تعداد واردشده بیشتر از موجودی شماست.", user_id=user_id)
                 return False
 
@@ -865,7 +1087,11 @@ def save_war_item(chat_id, user_id, target_id, item_name, amount):
                     amount=EXCLUDED.amount
             """, (user_id, target_id, item_name, amount))
 
-    send(chat_id, f"✅ تعداد {amount} عدد «{item_name}» برای این جنگ انتخاب شد.", user_id=user_id)
+    send(
+        chat_id,
+        f"✅ تعداد {amount} عدد «{item_name}» برای این عملیات انتخاب شد.",
+        user_id=user_id
+    )
     return True
 
 
@@ -883,21 +1109,29 @@ def execute_war(chat_id, user_id, target_id):
         send(chat_id, "نمی‌توانید کشور خودتان را انتخاب کنید.", user_id=user_id)
         return
 
+    selected_names = []
+    selected_units = []
+    selected_hp = 0
+    selected_attack = 0
+    defense_power = 0
+    destroyed_count = 0
+    damage = 0
+
     with db() as conn:
         with conn.cursor() as cur:
-            # قفل‌کردن بازیکنان برای جلوگیری از مصرف هم‌زمان موجودی
             ids = sorted([int(user_id), int(target_id)])
+
             cur.execute("""
                 SELECT user_id, attack, defense, damage, country, chat_id
                 FROM players
-                WHERE user_id = ANY(%s)
+                WHERE user_id=ANY(%s)
                 ORDER BY user_id
                 FOR UPDATE
             """, (ids,))
-            locked_players = {row["user_id"]: row for row in cur.fetchall()}
+            locked = {row["user_id"]: row for row in cur.fetchall()}
 
-            attacker = locked_players.get(int(user_id))
-            defender = locked_players.get(int(target_id))
+            attacker = locked.get(int(user_id))
+            defender = locked.get(int(target_id))
 
             if not attacker or not defender:
                 send(chat_id, "اطلاعات یکی از کشورها پیدا نشد.", user_id=user_id)
@@ -912,60 +1146,161 @@ def execute_war(chat_id, user_id, target_id):
             selections = cur.fetchall()
 
             if not selections:
-                send(chat_id, "❌ هنوز هیچ تجهیزی برای جنگ انتخاب نکرده‌اید.", user_id=user_id)
+                send(chat_id, "❌ هنوز هیچ تجهیزی برای عملیات انتخاب نکرده‌اید.", user_id=user_id)
                 return
 
-            selected_names = []
-            selected_points = 0
-
+            # بررسی و قفل کردن واحدهای انتخاب‌شده
             for selection in selections:
                 cur.execute("""
-                    SELECT amount, points
-                    FROM equipment
+                    SELECT id, hp, max_hp
+                    FROM equipment_units
                     WHERE user_id=%s AND item=%s
+                    ORDER BY hp DESC, id
+                    LIMIT %s
                     FOR UPDATE
-                """, (user_id, selection["item"]))
-                stock = cur.fetchone()
+                """, (user_id, selection["item"], selection["amount"]))
+                units = cur.fetchall()
 
-                if not stock or stock["amount"] < selection["amount"]:
+                if len(units) != selection["amount"]:
                     send(
                         chat_id,
-                        f"❌ موجودی «{selection['item']}» کافی نیست. دوباره انتخاب کنید.",
+                        f"❌ تعداد تجهیزات «{selection['item']}» کافی نیست.",
                         user_id=user_id
                     )
                     return
 
-                selected_points += stock["points"] * selection["amount"]
+                cur.execute("""
+                    SELECT points, kind
+                    FROM equipment
+                    WHERE user_id=%s AND item=%s
+                    FOR UPDATE
+                """, (user_id, selection["item"]))
+                equipment_row = cur.fetchone()
+
+                if not equipment_row or equipment_row["kind"] != "attack":
+                    send(chat_id, "❌ فقط تجهیزات تهاجمی قابل انتخاب هستند.", user_id=user_id)
+                    return
+
+                selected_attack += int(equipment_row["points"]) * len(units)
+
+                for unit in units:
+                    selected_units.append({
+                        "id": unit["id"],
+                        "item": selection["item"],
+                        "hp": int(unit["hp"]),
+                        "max_hp": int(unit["max_hp"]),
+                        "points": int(equipment_row["points"])
+                    })
+                    selected_hp += int(unit["hp"])
+
                 selected_names.append(
                     f"{selection['item']} × {selection['amount']}"
                 )
 
-            # تجهیزات انتخاب‌شده مصرف می‌شوند و امتیاز خریداری‌شده از حمله کم می‌شود.
-            for selection in selections:
-                cur.execute("""
-                    UPDATE equipment
-                    SET amount=amount-%s
-                    WHERE user_id=%s AND item=%s
-                """, (
-                    selection["amount"],
-                    user_id,
-                    selection["item"]
-                ))
-
+            # محاسبه قدرت پدافند کشور هدف
             cur.execute("""
-                UPDATE players
-                SET attack=GREATEST(0, attack-%s)
-                WHERE user_id=%s
-            """, (selected_points, user_id))
+                SELECT COALESCE(SUM(points * amount), 0) AS total
+                FROM equipment
+                WHERE user_id=%s AND kind='defense' AND amount>0
+            """, (target_id,))
+            defense_equipment_power = int(cur.fetchone()["total"] or 0)
 
-            attack_score = int(attacker["attack"]) + random.randint(0, 20)
-            defense_score = int(defender["defense"]) + random.randint(0, 20)
+            defense_power = (
+                int(defender["defense"]) +
+                defense_equipment_power
+            )
 
-            damage = 0
-            reward = 0
+            # پدافند به اندازه قدرت دفاعی از جان تجهیزات انتخاب‌شده کم می‌کند.
+            # اگر قدرت دفاعی به مجموع جان برسد، تمام تجهیزات رهگیری می‌شوند.
+            if defense_power >= selected_hp:
+                intercepted = True
+                remaining_defense = defense_power
+                for unit in selected_units:
+                    cur.execute(
+                        "DELETE FROM equipment_units WHERE id=%s",
+                        (unit["id"],)
+                    )
+                    cur.execute("""
+                        UPDATE equipment
+                        SET amount=GREATEST(0, amount-1)
+                        WHERE user_id=%s AND item=%s
+                    """, (user_id, unit["item"]))
 
-            if attack_score > defense_score:
-                damage = min(20, max(1, attack_score - defense_score))
+                    cur.execute("""
+                        UPDATE players
+                        SET attack=GREATEST(0, attack-%s)
+                        WHERE user_id=%s
+                    """, (unit["points"], user_id))
+
+                    destroyed_count += 1
+                    remaining_defense -= unit["hp"]
+
+                success = False
+                reason = "قدرت پدافند کشور هدف برای رهگیری تمام تجهیزات کافی بود."
+                attacker_report = (
+                    f"🛡 عملیات هوایی علیه {defender['country']} ناموفق شد.\n"
+                    f"قدرت پدافند هدف: {defense_power:,}\n"
+                    f"مجموع جان تجهیزات انتخاب‌شده: {selected_hp:,}\n"
+                    f"تمام تجهیزات انتخاب‌شده رهگیری شدند.\n"
+                    f"تعداد تجهیزات از دست‌رفته: {destroyed_count}"
+                )
+                defender_report = (
+                    f"🛡 پدافند کشور شما عملیات هوایی {attacker['country']} را رهگیری کرد.\n"
+                    f"قدرت دفاعی: {defense_power:,}\n"
+                    f"جان تجهیزات مهاجم: {selected_hp:,}\n"
+                    f"تجهیزات رهگیری‌شده: {destroyed_count}\n"
+                    f"عملیات مهاجم ناموفق بود."
+                )
+                channel_report = (
+                    f"🛡 رهگیری موفق عملیات هوایی\n"
+                    f"کشور مهاجم: {attacker['country']}\n"
+                    f"کشور هدف: {defender['country']}\n"
+                    f"قدرت پدافند: {defense_power:,}\n"
+                    f"جان تجهیزات مهاجم: {selected_hp:,}\n"
+                    f"نتیجه: عملیات ناموفق؛ تجهیزات رهگیری شدند."
+                )
+
+            else:
+                intercepted = False
+                remaining_damage = defense_power
+
+                # آسیب پدافند روی واحدها توزیع می‌شود.
+                # تجهیزات با جان باقی‌مانده به کشور مهاجم برمی‌گردند.
+                for unit in selected_units:
+                    if remaining_damage <= 0:
+                        break
+
+                    applied = min(unit["hp"], remaining_damage)
+                    new_hp = unit["hp"] - applied
+                    remaining_damage -= applied
+
+                    if new_hp <= 0:
+                        cur.execute(
+                            "DELETE FROM equipment_units WHERE id=%s",
+                            (unit["id"],)
+                        )
+                        cur.execute("""
+                            UPDATE equipment
+                            SET amount=GREATEST(0, amount-1)
+                            WHERE user_id=%s AND item=%s
+                        """, (user_id, unit["item"]))
+
+                        cur.execute("""
+                            UPDATE players
+                            SET attack=GREATEST(0, attack-%s)
+                            WHERE user_id=%s
+                        """, (unit["points"], user_id))
+                        destroyed_count += 1
+                    else:
+                        cur.execute("""
+                            UPDATE equipment_units
+                            SET hp=%s
+                            WHERE id=%s
+                        """, (new_hp, unit["id"]))
+
+                # در صورت ناکافی بودن پدافند، عملیات بازی موفق می‌شود.
+                success = True
+                damage = min(20, max(1, selected_attack // 100000))
                 new_damage = min(100, int(defender["damage"]) + damage)
 
                 cur.execute("""
@@ -973,22 +1308,7 @@ def execute_war(chat_id, user_id, target_id):
                     WHERE user_id=%s
                 """, (new_damage, target_id))
 
-                attacker_report = (
-                    f"🏆 نتیجه جنگ با {defender['country']}: پیروزی!\n"
-                    f"امتیاز کشور شما: {attack_score}\n"
-                    f"امتیاز دفاعی رقیب: {defense_score}\n"
-                    f"آسیب امتیازی ثبت‌شده: {damage}٪\n"
-                    f"مجموع آسیب بازی رقیب: {new_damage}٪"
-                )
-
-                defender_report = (
-                    f"⚠️ گزارش جنگ\n"
-                    f"کشور {attacker['country']} با شما رقابت کرد.\n"
-                    f"نتیجه این مرحله به سود کشور مقابل بود.\n"
-                    f"آسیب امتیازی این مرحله: {damage}٪\n"
-                    f"مجموع آسیب بازی کشور شما: {new_damage}٪"
-                )
-
+                reward = 0
                 if new_damage >= 100:
                     reward = 5000
                     cur.execute("""
@@ -1002,24 +1322,39 @@ def execute_war(chat_id, user_id, target_id):
                         WHERE user_id=%s
                     """, (target_id,))
 
-                    attacker_report += (
-                        f"\n🎁 پاداش تکمیل رقابت: {reward:,} پول بازی"
-                    )
-                    defender_report += (
-                        "\n📊 شاخص آسیب بازی به پایان رسید و دوباره از صفر محاسبه می‌شود."
-                    )
-            else:
                 attacker_report = (
-                    f"🛡 نتیجه جنگ با {defender['country']}: عدم پیروزی\n"
-                    f"امتیاز کشور شما: {attack_score}\n"
-                    f"امتیاز دفاعی رقیب: {defense_score}\n"
-                    "این مرحله به سود کشور هدف تمام شد."
+                    f"🏆 عملیات هوایی علیه {defender['country']} موفق شد.\n"
+                    f"قدرت پدافند هدف: {defense_power:,}\n"
+                    f"جان اولیه تجهیزات: {selected_hp:,}\n"
+                    f"مقدار جان کم‌شده: {min(defense_power, selected_hp):,}\n"
+                    f"تجهیزات از بین‌رفته: {destroyed_count}\n"
+                    f"آسیب امتیازی ثبت‌شده در بازی: {damage}٪\n"
+                    f"مجموع آسیب بازی کشور هدف: {new_damage}٪"
                 )
+
+                if reward:
+                    attacker_report += f"\n🎁 پاداش تکمیل رقابت: {reward:,} پول بازی"
+
                 defender_report = (
-                    f"🏆 کشور شما در رقابت با {attacker['country']} پیروز شد.\n"
-                    f"امتیاز دفاعی کشور شما: {defense_score}\n"
-                    f"امتیاز کشور رقیب: {attack_score}\n"
-                    "در این مرحله آسیبی برای کشور شما ثبت نشد."
+                    f"⚠️ گزارش عملیات هوایی\n"
+                    f"کشور {attacker['country']} علیه کشور شما عملیات انجام داد.\n"
+                    f"قدرت پدافند شما: {defense_power:,}\n"
+                    f"جان اولیه تجهیزات مهاجم: {selected_hp:,}\n"
+                    f"مقدار جان کم‌شده از تجهیزات: {min(defense_power, selected_hp):,}\n"
+                    f"عملیات به‌طور کامل رهگیری نشد.\n"
+                    f"آسیب امتیازی بازی: {damage}٪"
+                )
+
+                channel_report = (
+                    f"⚔️ نتیجه عملیات هوایی\n"
+                    f"کشور مهاجم: {attacker['country']}\n"
+                    f"کشور هدف: {defender['country']}\n"
+                    f"نتیجه: عملیات موفق؛ پدافند نتوانست تمام تجهیزات را رهگیری کند.\n"
+                    f"قدرت پدافند: {defense_power:,}\n"
+                    f"جان تجهیزات انتخاب‌شده: {selected_hp:,}\n"
+                    f"جان کم‌شده: {min(defense_power, selected_hp):,}\n"
+                    f"تجهیزات از بین‌رفته: {destroyed_count}\n"
+                    f"آسیب امتیازی بازی: {damage}٪"
                 )
 
             cur.execute("""
@@ -1043,27 +1378,24 @@ def execute_war(chat_id, user_id, target_id):
             """, (user_id,))
 
     event(
-        f"رقابت جنگی میان {own['country']} و {opponent['country']} انجام شد."
+        f"کشور {own['country']} به کشور {opponent['country']} حمله کرد. "
+        f"نتیجه: {'موفق' if success else 'ناموفق'}",
+        announce=False
     )
 
     send(
         chat_id,
-        attacker_report + "\n\n🧰 تجهیزات مصرف‌شده:\n" + "، ".join(selected_names),
+        attacker_report + "\n\n🧰 تجهیزات انتخاب‌شده:\n" + "، ".join(selected_names),
         user_id=user_id
     )
 
-    # گزارش مستقل برای بازیکن هدف
     send(
         opponent["chat_id"],
         defender_report,
         user_id=target_id
     )
 
-    notify_channel(
-        f"⚔️ گزارش جنگ بازی\n"
-        f"{own['country']} در برابر {opponent['country']}\n"
-        f"{attacker_report}"
-    )
+    notify_channel(channel_report)
 
 
 # ============================================================
@@ -1087,12 +1419,10 @@ def show_rank(chat_id, user_id=None):
         return
 
     result = ["🏆 رتبه‌بندی کشورها"]
-
     for i, row in enumerate(rows, 1):
         score = row["attack"] + row["defense"]
         result.append(
-            f"{i}. {row['country']} | "
-            f"پول: {row['money']:,} | امتیاز: {score:,}"
+            f"{i}. {row['country']} | پول: {row['money']:,} | امتیاز: {score:,}"
         )
 
     send(chat_id, "\n".join(result), user_id=user_id)
@@ -1146,15 +1476,17 @@ def create_alliance(chat_id, user_id, name):
         send(chat_id, "نام اتحاد باید حداقل دو حرف داشته باشد.", user_id=user_id)
         return
 
+    player = get_player(user_id)
+
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute("""
                 SELECT alliance FROM players
                 WHERE user_id=%s FOR UPDATE
             """, (user_id,))
-            player = cur.fetchone()
+            current = cur.fetchone()
 
-            if not player or player["alliance"]:
+            if not current or current["alliance"]:
                 send(chat_id, "شما از قبل عضو یک اتحاد هستید.", user_id=user_id)
                 return
 
@@ -1173,26 +1505,32 @@ def create_alliance(chat_id, user_id, name):
                 WHERE user_id=%s
             """, (name, user_id))
 
-    event(f"اتحاد جدیدی به نام {name} ساخته شد.")
+    event(
+        f"کشور {player['country']} اتحاد «{name}» را تشکیل داد.",
+        announce=True
+    )
     send(chat_id, f"✅ اتحاد «{name}» ساخته شد.", user_id=user_id)
 
 
 def join_alliance(chat_id, user_id, name):
+    player = get_player(user_id)
+    name = name.strip()
+
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute("""
                 SELECT alliance FROM players
                 WHERE user_id=%s FOR UPDATE
             """, (user_id,))
-            player = cur.fetchone()
+            current = cur.fetchone()
 
-            if not player or player["alliance"]:
+            if not current or current["alliance"]:
                 send(chat_id, "شما عضو یک اتحاد هستید. ابتدا خارج شوید.", user_id=user_id)
                 return
 
             cur.execute(
                 "SELECT name FROM alliances WHERE name=%s",
-                (name.strip(),)
+                (name,)
             )
             alliance = cur.fetchone()
 
@@ -1203,13 +1541,23 @@ def join_alliance(chat_id, user_id, name):
             cur.execute("""
                 UPDATE players SET alliance=%s, state=NULL
                 WHERE user_id=%s
-            """, (name.strip(), user_id))
+            """, (name, user_id))
 
-    event(f"یک کشور به اتحاد {name} پیوست.")
+    event(
+        f"کشور {player['country']} به اتحاد «{name}» پیوست.",
+        announce=True
+    )
     send(chat_id, f"✅ به اتحاد «{name}» پیوستید.", user_id=user_id)
 
 
 def leave_alliance(chat_id, user_id):
+    player = get_player(user_id)
+    old_alliance = player["alliance"] if player else None
+
+    if not old_alliance:
+        send(chat_id, "شما عضو هیچ اتحادی نیستید.", user_id=user_id)
+        return
+
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute("""
@@ -1217,6 +1565,10 @@ def leave_alliance(chat_id, user_id):
                 WHERE user_id=%s
             """, (user_id,))
 
+    event(
+        f"کشور {player['country']} از اتحاد «{old_alliance}» خارج شد.",
+        announce=True
+    )
     send(chat_id, "از اتحاد خارج شدید.", user_id=user_id)
 
 
@@ -1234,137 +1586,6 @@ def list_alliances(chat_id, user_id=None):
         "🤝 فهرست اتحادها:\n" +
         ("\n".join(names) if names else "هنوز اتحادی ساخته نشده است."),
         user_id=user_id
-    )
-
-
-# ============================================================
-# COUNTRY LOOKUP
-# ============================================================
-
-def find_country(name):
-    with db() as conn:
-        with conn.cursor() as cur:
-            cur.execute("""
-                SELECT user_id, country, chat_id
-                FROM players
-                WHERE country=%s
-            """, (name.strip(),))
-            return cur.fetchone()
-
-
-def country_choices(chat_id, exclude_country=None, user_id=None):
-    with db() as conn:
-        with conn.cursor() as cur:
-            cur.execute("""
-                SELECT country FROM players
-                WHERE country IS NOT NULL
-                ORDER BY country
-            """)
-            countries = [
-                row["country"]
-                for row in cur.fetchall()
-                if row["country"] != exclude_country
-            ]
-
-    if not countries:
-        send(chat_id, "هنوز کشور دیگری برای انتخاب وجود ندارد.", user_id=user_id)
-        return
-
-    rows = [[country] for country in countries]
-    send(chat_id, "کشور موردنظر را انتخاب کنید:", rows, user_id)
-
-
-# ============================================================
-# LEGACY COMPETITION FUNCTION
-# ============================================================
-
-def run_competition(chat_id, user_id, target_country):
-    opponent = find_country(target_country)
-    own = get_player(user_id)
-
-    if not opponent or opponent["user_id"] == user_id:
-        send(chat_id, "❌ کشور معتبر نیست.", user_id=user_id)
-        return
-
-    with db() as conn:
-        with conn.cursor() as cur:
-            cur.execute("""
-                SELECT attack, defense, damage
-                FROM players WHERE user_id=%s FOR UPDATE
-            """, (user_id,))
-            attacker = cur.fetchone()
-
-            cur.execute("""
-                SELECT attack, defense, damage
-                FROM players WHERE user_id=%s FOR UPDATE
-            """, (opponent["user_id"],))
-            defender = cur.fetchone()
-
-            if not attacker or not defender:
-                send(chat_id, "اطلاعات یکی از کشورها پیدا نشد.", user_id=user_id)
-                return
-
-            attack_score = attacker["attack"] + random.randint(0, 20)
-            defense_score = defender["defense"] + random.randint(0, 20)
-            damage = 0
-
-            if attack_score > defense_score:
-                damage = min(20, max(1, attack_score - defense_score))
-                new_damage = min(100, defender["damage"] + damage)
-
-                cur.execute("""
-                    UPDATE players SET damage=%s
-                    WHERE user_id=%s
-                """, (new_damage, opponent["user_id"]))
-
-                result = (
-                    f"🏆 رقابت را بردید!\n"
-                    f"کشور {target_country}، {damage}٪ آسیب امتیازی دریافت کرد.\n"
-                    f"مجموع آسیب: {new_damage}٪"
-                )
-
-                if new_damage >= 100:
-                    reward = 5000
-                    cur.execute("""
-                        UPDATE players
-                        SET money=LEAST(money+%s, %s)
-                        WHERE user_id=%s
-                    """, (reward, MAX_MONEY, user_id))
-
-                    cur.execute("""
-                        UPDATE players SET damage=0
-                        WHERE user_id=%s
-                    """, (opponent["user_id"],))
-
-                    result += f"\n🎁 پاداش تکمیل رقابت: {reward:,} پول بازی"
-            else:
-                result = (
-                    f"🛡 کشور {target_country} در رقابت امتیازی پیروز شد.\n"
-                    "این بار امتیاز دفاعی رقیب بیشتر بود."
-                )
-
-            cur.execute("""
-                UPDATE players SET state=NULL
-                WHERE user_id=%s
-            """, (user_id,))
-
-            cur.execute("""
-                INSERT INTO battles(attacker_id, defender_id, equipment, damage)
-                VALUES(%s, %s, %s, %s)
-            """, (
-                user_id,
-                opponent["user_id"],
-                "رقابت امتیازی",
-                damage
-            ))
-
-    event(
-        f"رقابت امتیازی میان {own['country']} و {target_country} انجام شد."
-    )
-    send(chat_id, result, user_id=user_id)
-    send(opponent["chat_id"], f"📩 گزارش رقابت با {own['country']}:\n{result}", user_id=opponent["user_id"])
-    notify_channel(
-        f"🏆 رقابت امتیازی\n{own['country']} در برابر {target_country}\n{result}"
     )
 
 
@@ -1422,16 +1643,16 @@ def create_trade(chat_id, user_id, target_country, trade_type, item, amount):
             """, (user_id,))
 
     sender_country = sender["country"]
-    send(
-        chat_id,
-        f"✅ درخواست تجارت شماره {trade_id} برای {target_country} ارسال شد.",
-        user_id=user_id
-    )
-
     description = (
         f"{amount:,} پول بازی"
         if trade_type == "money"
         else f"{amount:,} واحد {item}"
+    )
+
+    send(
+        chat_id,
+        f"✅ درخواست تجارت شماره {trade_id} برای {target_country} ارسال شد.",
+        user_id=user_id
     )
 
     send(
@@ -1447,6 +1668,14 @@ def create_trade(chat_id, user_id, target_country, trade_type, item, amount):
         receiver["user_id"]
     )
 
+    notify_channel(
+        f"📨 درخواست تجارت جدید\n"
+        f"کشور فرستنده: {sender_country}\n"
+        f"کشور مقصد: {target_country}\n"
+        f"پیشنهاد: {description}\n"
+        f"وضعیت: در انتظار تأیید"
+    )
+
 
 def handle_trade_response(chat_id, user_id, text):
     match = re.fullmatch(r"(?:✅ تأیید تجارت|❌ رد تجارت) (\d+)", text)
@@ -1458,6 +1687,7 @@ def handle_trade_response(chat_id, user_id, text):
     sender_chat = None
     sender_country = ""
     receiver_country = ""
+    description = ""
 
     with db() as conn:
         with conn.cursor() as cur:
@@ -1475,16 +1705,14 @@ def handle_trade_response(chat_id, user_id, text):
             cur.execute("""
                 SELECT user_id, chat_id, country, money
                 FROM players
-                WHERE user_id=%s
-                FOR UPDATE
+                WHERE user_id=%s FOR UPDATE
             """, (trade["sender_id"],))
             sender = cur.fetchone()
 
             cur.execute("""
                 SELECT user_id, chat_id, country, money
                 FROM players
-                WHERE user_id=%s
-                FOR UPDATE
+                WHERE user_id=%s FOR UPDATE
             """, (trade["receiver_id"],))
             receiver = cur.fetchone()
 
@@ -1495,6 +1723,12 @@ def handle_trade_response(chat_id, user_id, text):
             sender_chat = sender["chat_id"]
             sender_country = sender["country"]
             receiver_country = receiver["country"]
+
+            description = (
+                f"{trade['amount']:,} پول بازی"
+                if trade["trade_type"] == "money"
+                else f"{trade['amount']:,} واحد {trade['item']}"
+            )
 
             if not accepted:
                 cur.execute("""
@@ -1509,6 +1743,11 @@ def handle_trade_response(chat_id, user_id, text):
                             WHERE id=%s
                         """, (trade_id,))
                         send(chat_id, "❌ پول فرستنده دیگر کافی نیست.", user_id=user_id)
+                        notify_channel(
+                            f"❌ تجارت انجام نشد\n"
+                            f"{sender_country} و {receiver_country}\n"
+                            f"علت: پول فرستنده کافی نبود."
+                        )
                         return True
 
                     cur.execute("""
@@ -1536,6 +1775,11 @@ def handle_trade_response(chat_id, user_id, text):
                             WHERE id=%s
                         """, (trade_id,))
                         send(chat_id, "❌ موجودی منبع فرستنده کافی نیست.", user_id=user_id)
+                        notify_channel(
+                            f"❌ تجارت انجام نشد\n"
+                            f"{sender_country} و {receiver_country}\n"
+                            f"علت: موجودی منبع فرستنده کافی نبود."
+                        )
                         return True
 
                     cur.execute("""
@@ -1559,11 +1803,27 @@ def handle_trade_response(chat_id, user_id, text):
     if accepted:
         send(chat_id, f"✅ تجارت شماره {trade_id} تأیید شد.", user_id=user_id)
         send(sender_chat, f"✅ درخواست تجارت شماره {trade_id} تأیید شد.")
-        event(f"تجارت میان {sender_country} و {receiver_country} انجام شد.")
-        notify_channel(f"🔄 تجارت انجام شد:\n{sender_country} و {receiver_country}")
+
+        event(
+            f"تجارت میان {sender_country} و {receiver_country} انجام شد.",
+            announce=False
+        )
+        notify_channel(
+            f"🔄 تجارت انجام شد\n"
+            f"کشور فرستنده: {sender_country}\n"
+            f"کشور دریافت‌کننده: {receiver_country}\n"
+            f"مورد معامله: {description}\n"
+            f"وضعیت: با موفقیت انجام شد."
+        )
     else:
         send(chat_id, f"درخواست تجارت شماره {trade_id} رد شد.", user_id=user_id)
         send(sender_chat, f"❌ درخواست تجارت شماره {trade_id} رد شد.")
+        notify_channel(
+            f"❌ درخواست تجارت رد شد\n"
+            f"کشور فرستنده: {sender_country}\n"
+            f"کشور مقصد: {receiver_country}\n"
+            f"مورد معامله: {description}"
+        )
 
     return True
 
@@ -1580,11 +1840,12 @@ def admin_panel(chat_id, user_id):
     send(
         chat_id,
         "🛠 پنل مدیریت\n"
-        "از این بخش می‌توانید به بازیکن مشخص یا همه بازیکنان پول اضافه کنید.",
+        "از این بخش می‌توانید موجودی کشورها را ببینید یا پول اضافه کنید.",
         [
-            ["💰 افزایش پول بازیکن"],
+            ["💰 افزایش پول کشور"],
             ["💸 افزایش پول همه بازیکنان"],
-            ["📊 آمار بازیکنان"]
+            ["📊 فهرست کشورها و تجهیزات"],
+            ["📈 آمار بازیکنان"]
         ],
         user_id
     )
@@ -1610,7 +1871,7 @@ def admin_give_to_player(chat_id, admin_id, target_id, amount):
             target = cur.fetchone()
 
             if not target:
-                send(chat_id, "❌ بازیکنی با این شناسه پیدا نشد.", user_id=admin_id)
+                send(chat_id, "❌ کشور پیدا نشد.", user_id=admin_id)
                 return
 
             cur.execute("""
@@ -1621,12 +1882,15 @@ def admin_give_to_player(chat_id, admin_id, target_id, amount):
             """, (amount, MAX_MONEY, target_id))
             new_money = cur.fetchone()["money"]
 
-    event(f"مدیر به بازیکن {target_id} مبلغ {amount} پول بازی اضافه کرد.")
+    event(
+        f"مدیر به کشور {target['country']} مبلغ {amount:,} پول اضافه کرد.",
+        announce=False
+    )
+
     send(
         chat_id,
-        f"✅ مبلغ به بازیکن اضافه شد.\n"
-        f"شناسه: {target_id}\n"
-        f"کشور: {target['country'] or 'بدون کشور'}\n"
+        f"✅ پول اضافه شد.\n"
+        f"کشور: {target['country']}\n"
         f"مبلغ افزوده‌شده: {amount:,}\n"
         f"موجودی جدید: {new_money:,}",
         user_id=admin_id
@@ -1636,7 +1900,7 @@ def admin_give_to_player(chat_id, admin_id, target_id, amount):
     if target_player:
         send(
             target_player["chat_id"],
-            f"🎁 مدیر بازی {amount:,} پول به حساب کشور شما اضافه کرد.",
+            f"🎁 مبلغ {amount:,} پول بازی به حساب کشور شما اضافه شد.",
             user_id=target_id
         )
 
@@ -1658,7 +1922,11 @@ def admin_give_all(chat_id, admin_id, amount):
             """, (amount, MAX_MONEY))
             count = cur.rowcount
 
-    event(f"مدیر به همه بازیکنان مبلغ {amount} پول بازی اضافه کرد.")
+    event(
+        f"مدیر به همه بازیکنان مبلغ {amount:,} پول بازی اضافه کرد.",
+        announce=False
+    )
+
     send(
         chat_id,
         f"✅ عملیات انجام شد.\n"
@@ -1666,6 +1934,60 @@ def admin_give_all(chat_id, admin_id, amount):
         f"مبلغ افزوده‌شده به هر بازیکن: {amount:,}",
         user_id=admin_id
     )
+
+
+def admin_country_report(chat_id, admin_id):
+    if not is_admin(admin_id):
+        send(chat_id, "⛔ دسترسی غیرمجاز.")
+        return
+
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                SELECT user_id, country, money, attack, defense
+                FROM players
+                WHERE country IS NOT NULL
+                ORDER BY country
+            """)
+            players = cur.fetchall()
+
+            cur.execute("""
+                SELECT user_id, item, amount, kind
+                FROM equipment
+                WHERE amount>0
+                ORDER BY user_id, kind, item
+            """)
+            equipment_rows = cur.fetchall()
+
+    equipment_by_user = {}
+    for item in equipment_rows:
+        equipment_by_user.setdefault(item["user_id"], []).append(item)
+
+    if not players:
+        send(chat_id, "هنوز کشوری ثبت نشده است.", user_id=admin_id)
+        return
+
+    # ارسال چند پیام کوتاه برای جلوگیری از طولانی‌شدن بیش از حد پیام
+    for player in players:
+        items = equipment_by_user.get(player["user_id"], [])
+        lines = [
+            f"🌍 کشور: {player['country']}",
+            f"💰 پول: {player['money']:,}",
+            f"⚔️ امتیاز حمله: {player['attack']:,}",
+            f"🛡 امتیاز دفاع پایه: {player['defense']:,}",
+            "🧰 تجهیزات:"
+        ]
+
+        if items:
+            for item in items:
+                kind_text = "پدافندی" if item["kind"] == "defense" else "تهاجمی"
+                lines.append(
+                    f"• {item['item']} ({kind_text}): {item['amount']} عدد"
+                )
+        else:
+            lines.append("• بدون تجهیزات")
+
+        send(chat_id, "\n".join(lines), user_id=admin_id)
 
 
 def admin_stats(chat_id, admin_id):
@@ -1705,13 +2027,8 @@ def process_text(chat_id, user_id, text, username=""):
         send(chat_id, "برای شروع /start را بزنید.")
         return
 
-    # این دستور باید حتی قبل از انتخاب کشور هم کار کند.
     if text == "/id":
-        send(
-            chat_id,
-            f"🆔 شناسه عددی شما:\n{user_id}",
-            user_id=user_id
-        )
+        send(chat_id, f"🆔 شناسه عددی شما:\n{user_id}", user_id=user_id)
         return
 
     if text == "/start":
@@ -1726,7 +2043,6 @@ def process_text(chat_id, user_id, text, username=""):
             )
         return
 
-    # بازیکنی که هنوز کشور ندارد فقط می‌تواند کشور انتخاب کند.
     if not player["country"]:
         if text == "کشورهای بعدی ➡️":
             country_page(chat_id, 1, user_id)
@@ -1760,7 +2076,8 @@ def process_text(chat_id, user_id, text, username=""):
                         ok = cur.rowcount == 1
 
             if ok:
-                event(f"کشور {text} انتخاب شد.")
+                event(f"کشور {text} انتخاب شد.", announce=False)
+                notify_channel(f"🌍 کشور {text} وارد بازی شد.")
                 send(
                     chat_id,
                     f"✅ کشور {text} برای شما ثبت شد.\n\n{status_text(user_id)}",
@@ -1781,7 +2098,7 @@ def process_text(chat_id, user_id, text, username=""):
     if handle_trade_response(chat_id, user_id, text):
         return
 
-    # ناوبری اصلی
+    # ناوبری
     if text == "🏠 منوی اصلی":
         clear_state(user_id)
         send(chat_id, "🏠 منوی اصلی بازی\n\n" + status_text(user_id), user_id=user_id)
@@ -1789,6 +2106,7 @@ def process_text(chat_id, user_id, text, username=""):
 
     if text == "⬅️ برگشت به صفحه قبل":
         clear_state(user_id)
+        clear_battle_selection(user_id)
         send(chat_id, "به منوی اصلی برگشتید.", user_id=user_id)
         return
 
@@ -1800,29 +2118,26 @@ def process_text(chat_id, user_id, text, username=""):
 
     # ---------------- ADMIN STATES ----------------
 
-    if state == "admin_give_target":
+    if state == "admin_give_country":
         if not is_admin(user_id):
             clear_state(user_id)
             send(chat_id, "⛔ دسترسی غیرمجاز.")
             return
 
-        if not text.isdigit():
-            send(chat_id, "شناسه عددی بازیکن را وارد کنید.", user_id=user_id)
-            return
-
-        target_id = int(text)
-        target = get_player(target_id)
-
+        target = find_country(text)
         if not target:
-            send(chat_id, "❌ بازیکنی با این شناسه پیدا نشد. دوباره وارد کنید.", user_id=user_id)
+            send(
+                chat_id,
+                "❌ کشوری با این نام پیدا نشد. نام کشور را از فهرست انتخاب کنید.",
+                user_id=user_id
+            )
             return
 
-        set_state(user_id, f"admin_give_amount:{target_id}")
+        set_state(user_id, f"admin_give_amount:{target['user_id']}")
         send(
             chat_id,
-            f"بازیکن پیدا شد: {target['country'] or 'بدون کشور'}\n"
-            f"شناسه: {target_id}\n"
-            f"مبلغی که باید اضافه شود را وارد کنید:",
+            f"کشور انتخاب‌شده: {target['country']}\n"
+            f"حالا مبلغی را که می‌خواهید اضافه شود وارد کنید:",
             user_id=user_id
         )
         return
@@ -1839,8 +2154,7 @@ def process_text(chat_id, user_id, text, username=""):
             send(chat_id, "مبلغ معتبر و بزرگ‌تر از صفر وارد کنید.", user_id=user_id)
             return
 
-        amount = int(text)
-        admin_give_to_player(chat_id, user_id, target_id, amount)
+        admin_give_to_player(chat_id, user_id, target_id, int(text))
         clear_state(user_id)
         return
 
@@ -1942,14 +2256,18 @@ def process_text(chat_id, user_id, text, username=""):
             valid = next((x for x in owned if x["item"] == item_name), None)
 
             if not valid or valid["amount"] != owned_amount:
-                send(chat_id, "موجودی تجهیزات تغییر کرده است. دوباره انتخاب کنید.", user_id=user_id)
+                send(
+                    chat_id,
+                    "موجودی تجهیزات تغییر کرده است. دوباره انتخاب کنید.",
+                    user_id=user_id
+                )
                 show_war_equipment(chat_id, user_id, target_id)
                 return
 
             set_state(user_id, f"war_quantity:{target_id}:{item_name}")
             send(
                 chat_id,
-                f"چه تعداد «{item_name}» برای این جنگ انتخاب می‌کنید؟\n"
+                f"چه تعداد «{item_name}» برای این عملیات انتخاب می‌کنید؟\n"
                 f"موجودی شما: {owned_amount}",
                 user_id=user_id
             )
@@ -2053,7 +2371,10 @@ def process_text(chat_id, user_id, text, username=""):
             send(chat_id, "کشور مقصد پیدا نشد.", user_id=user_id)
             return
 
-        create_trade(chat_id, user_id, target["country"], "money", "پول", int(text))
+        create_trade(
+            chat_id, user_id, target["country"],
+            "money", "پول", int(text)
+        )
         return
 
     if state and state.startswith("trade_resource:"):
@@ -2117,11 +2438,15 @@ def process_text(chat_id, user_id, text, username=""):
         return
 
     # ========================================================
-    # MAIN MENU ACTIONS
+    # MAIN MENU
     # ========================================================
 
     if text == "👤 وضعیت کشور":
         send(chat_id, status_text(user_id), user_id=user_id)
+        return
+
+    if text == "📖 راهنما":
+        send(chat_id, guide_text(), user_id=user_id)
         return
 
     if text == "🏭 کارخانه‌ها":
@@ -2162,14 +2487,21 @@ def process_text(chat_id, user_id, text, username=""):
         equipment_menu(chat_id, user_id)
         return
 
-    for category, items in EQUIPMENT:
+    for category, items in EQUIPMENT_CATEGORIES.items():
         if text == category:
             equipment_category_menu(chat_id, category, user_id)
             return
 
-        for name, cost, points in items:
-            if text == f"{name} | {cost:,}":
-                purchase_equipment(chat_id, user_id, name, cost, points)
+        for name, cost, points, hp in items:
+            if category == "سامانه‌های پدافندی":
+                label = f"{name} | قیمت: {cost:,} | دفاع: {points:,}"
+            else:
+                label = f"{name} | قیمت: {cost:,} | خسارت: {points:,} | جان: {hp:,}"
+
+            if text == label:
+                purchase_equipment(
+                    chat_id, user_id, name, category, cost, points, hp
+                )
                 return
 
     for kind, items in (
@@ -2227,14 +2559,6 @@ def process_text(chat_id, user_id, text, username=""):
         show_rank(chat_id, user_id)
         return
 
-    if text == "📊 آمار کشور":
-        send(
-            chat_id,
-            status_text(user_id) + "\n\n" + inventory_text(user_id),
-            user_id=user_id
-        )
-        return
-
     if text == "📰 گزارش رویدادها":
         show_events(chat_id, user_id)
         return
@@ -2242,29 +2566,36 @@ def process_text(chat_id, user_id, text, username=""):
     # ---------------- ADMIN MENU ----------------
 
     if text == "🛠 پنل مدیریت":
-        if not is_admin(user_id):
-            send(chat_id, "⛔ شما دسترسی مدیریت ندارید.", user_id=user_id)
-            return
         admin_panel(chat_id, user_id)
         return
 
-    if text == "💰 افزایش پول بازیکن":
+    if text == "💰 افزایش پول کشور":
         if not is_admin(user_id):
             send(chat_id, "⛔ دسترسی غیرمجاز.")
             return
-        set_state(user_id, "admin_give_target")
-        send(chat_id, "شناسه عددی بازیکنی که می‌خواهید به او پول بدهید را وارد کنید:", user_id=user_id)
+
+        set_state(user_id, "admin_give_country")
+        country_choices(chat_id, None, user_id)
         return
 
     if text == "💸 افزایش پول همه بازیکنان":
         if not is_admin(user_id):
             send(chat_id, "⛔ دسترسی غیرمجاز.")
             return
+
         set_state(user_id, "admin_all_amount")
-        send(chat_id, "مقداری که باید به حساب هر بازیکن اضافه شود را وارد کنید:", user_id=user_id)
+        send(
+            chat_id,
+            "مقداری که باید به حساب هر بازیکن اضافه شود را وارد کنید:",
+            user_id=user_id
+        )
         return
 
-    if text == "📊 آمار بازیکنان":
+    if text == "📊 فهرست کشورها و تجهیزات":
+        admin_country_report(chat_id, user_id)
+        return
+
+    if text == "📈 آمار بازیکنان":
         admin_stats(chat_id, user_id)
         return
 
@@ -2357,4 +2688,4 @@ if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
         port=int(os.getenv("PORT", "10000"))
-)        
+)
