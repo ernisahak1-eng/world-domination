@@ -5,7 +5,7 @@ import logging
 import random
 from contextlib import contextmanager
 from datetime import datetime, timezone
-
+import os
 import requests
 import psycopg2
 from psycopg2.extras import RealDictCursor
