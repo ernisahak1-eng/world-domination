@@ -16,8 +16,7 @@ from flask import Flask, request, abort
 
 # WORLD DOMINATION - BALE BOT
 
-Render Start Command: gunicorn bot:app
-
+#
 ============================================================
 
 logging.basicConfig(level=logging.INFO)
