@@ -11,10 +11,10 @@ import requests
 import psycopg2
 from psycopg2.extras import RealDictCursor
 from flask import Flask, request, abort
+ 
+ #============================================================
 
-============================================================
-
-WORLD DOMINATION - BALE BOT
+# WORLD DOMINATION - BALE BOT
 
 Render Start Command: gunicorn bot:app
 
